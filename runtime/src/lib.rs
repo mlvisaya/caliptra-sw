@@ -373,6 +373,10 @@ fn execute_command(
     let resp = &mut [0u8; MAX_RESP_SIZE][..];
 
     let len = match CommandId::from(cmd_id) {
+        #[cfg(feature = "test-mcu-mbox-ownership")]
+        CommandId(mcu_mbox_ownership_test::COMMAND) => {
+            mcu_mbox_ownership_test::execute(drivers, cmd_bytes)
+        }
         CommandId::ACTIVATE_FIRMWARE => {
             activate_firmware::ActivateFirmwareCmd::execute(drivers, cmd_bytes, resp)
         }
@@ -694,6 +698,9 @@ fn execute_command(
     resp.fill(0);
     Ok(MboxStatusE::DataReady)
 }
+
+#[cfg(feature = "test-mcu-mbox-ownership")]
+mod mcu_mbox_ownership_test;
 
 /// Handles an external mailbox command. If a valid external command was parsed,
 /// then Some is returned and the external mailbox command will be copied into

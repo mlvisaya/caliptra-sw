@@ -111,4 +111,5 @@ fpga_subsystem = [
     "caliptra-hw-model/fpga_subsystem",
 ]
 fips-test-hooks = ["caliptra-drivers/fips-test-hooks", "caliptra-kat/fips-test-hooks"]
+test-mcu-mbox-ownership = []
 ocp-lock = ["caliptra-hw-model/ocp-lock"]
